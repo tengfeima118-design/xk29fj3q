@@ -1,0 +1,14 @@
+name: GHDeep2
+on:
+  workflow_dispatch:
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 gh_deep2.py || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ghhosts
+          path: gh_all_hosts.json
