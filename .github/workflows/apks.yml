@@ -1,0 +1,16 @@
+name: APKs
+on:
+  workflow_dispatch:
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 gha_apks.py || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apks
+          path: |
+            apks/
+            apk_found.json
