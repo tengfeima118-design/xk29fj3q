@@ -1,0 +1,21 @@
+name: VU
+on:
+  workflow_dispatch:
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo wget -q https://raw.githubusercontent.com/iBotPeaches/Apktool/master/scripts/linux/apktool -O /usr/local/bin/apktool
+          sudo wget -q https://bitbucket.org/iBotPeaches/apktool/downloads/apktool_2.9.3.jar -O /usr/local/bin/apktool.jar
+          sudo chmod +x /usr/local/bin/apktool
+      - run: python3 gha_decode_vu.py || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vusmali
+          path: |
+            vu/smali*/com/simplexsolutionsinc
+            vu/smali*/com/keepsolid
+            vu_classes.txt
