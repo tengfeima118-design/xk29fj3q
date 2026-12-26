@@ -1,0 +1,10 @@
+name: Stability2
+on:
+  workflow_dispatch:
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: run
+        run: python3 cert_history.py
