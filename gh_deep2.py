@@ -6,7 +6,8 @@ import urllib.request, urllib.parse, json, re, ssl, time
 from concurrent.futures import ThreadPoolExecutor
 ctx=ssl.create_default_context(); ctx.check_hostname=False; ctx.verify_mode=ssl.CERT_NONE
 UA='Mozilla/5.0'
-TOK=open('/data/user/0/app.operit/files/vault/gh/token.txt').read().strip()
+import os
+TOK=os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN') or ''
 def api(path):
     for _ in range(2):
         try:
