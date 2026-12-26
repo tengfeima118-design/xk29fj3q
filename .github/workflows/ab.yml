@@ -1,0 +1,19 @@
+name: AB
+on:
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: A class
+        run: python3 classA_search.py || true
+      - name: B class
+        run: python3 classB_probe.py || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ab
+          path: |
+            classA_domains.json
+            classB_probe.json
