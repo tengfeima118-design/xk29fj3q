@@ -1,0 +1,14 @@
+name: GHHosts
+on:
+  workflow_dispatch:
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 gh_repo_hosts.py || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ghvpnhosts
+          path: gh_vpn_hosts.json
